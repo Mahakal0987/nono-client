@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nono-client"
+version = "0.1.0"
+description = "NOno Windows client. Screenshot-on-command only. No shell, no auto-update, no privilege escalation, no hidden capture."
+requires-python = ">=3.11"
+dependencies = [
+    "cryptography>=42",
+    "Pillow>=10",
+    "mss>=9",
+    "requests>=2.31",
+]
+
+[project.scripts]
+nono-client = "nono_client.windows.__main__:main"
+nono-client-windows = "nono_client.windows.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["nono_client*", "nono_common*"]

@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+server_data/
+*.pem
+*.key
+*.noenc
+*.meta.json
+secrets.*
+.env
+.DS_Store

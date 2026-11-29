@@ -1,0 +1,4 @@
+cryptography>=42
+Pillow>=10
+mss>=9
+requests>=2.31
