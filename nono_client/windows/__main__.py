@@ -40,7 +40,7 @@ def main() -> int:
         time.sleep(3.0)
     assigned = client_id
     while True:
-        info = transport.register(client_id, client_token)
+        info = transport.register(transport.client_id or assigned, client_token)
         if info:
             assigned = info.get('client_id') or assigned
             if info.get('approved'):
