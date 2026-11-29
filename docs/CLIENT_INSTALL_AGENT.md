@@ -21,9 +21,12 @@ privilege escalation. No hidden capture.** (See "Honesty" below.)
    - **With `git`:** `git clone https://github.com/Mahakal0987/nono-client && pip install ./nono-client`.
    - **Do NOT** use `pip install git+https://…` — that form **requires `git`.**
 3. Provide configuration (env vars; nothing in repo):
-   - `NONO_CLIENT_TOKEN` — **required**. The server-side shared `client_token`
-     OR a per-client token, from the server's `server_data/config.json`.
-     **NOT** `admin_token`. No admin token is ever put on a client.
+   - `NONO_CLIENT_TOKEN` — **no longer required.** The client **self-generates a
+     random token locally** (not from time; `secrets`, persisted `0600`, never
+     printed; `NONO_CLIENT_STATE_DIR`, default `~/.nono-client`). You may set
+     `NONO_CLIENT_TOKEN` to override. **Auth is NOT removed:** the client sends
+     a **join request**; **admin must approve**; server then stores the client's
+     self-generated token; commands/screenshots require it. **NOT `admin_token`.**
    - `NONO_SERVER_URL` — optional. **Defaults to
      `https://lfx4qsb0-2010.inc1.devtunnels.ms`.** Your server is on localhost
      and the tunnel forwards only the k API port: `https://lfx4qsb0-[port].inc1.devtunnels.ms/`
@@ -79,8 +82,8 @@ screen. Nothing is hidden; the process is visible.
 - Server runs `nono_server` on localhost `127.0.0.1:2010` (k) / `127.0.0.1:2011`
   (admin, localhost-only). **Dev tunnel forwards ONLY the k port.** `NONO_SERVER_URL`
   = tunnel URL or `http://127.0.0.1:2010`.
-- **`NONO_CLIENT_TOKEN` must match** server `server_data/config.json`
-  `client_token` (shared) or a `client_tokens` entry. **TLS verification is on;
+- **No client token to provide.** The client self-generates its token; **admin
+  must approve** the join; server then verifies it. **TLS verification is on;
   never disable.** Admin port not reachable by clients.
 
 ## Multiple clients

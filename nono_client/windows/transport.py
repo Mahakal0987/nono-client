@@ -7,20 +7,22 @@ class Transport:
     def __init__(self, base_url: str, client_id: str, client_token: str, timeout: float=10.0):
         self.base_url = base_url.rstrip('/')
         self.client_id = client_id
+        self.token = client_token
         self.timeout = timeout
         self._session = requests.Session()
         self._session.headers.update({'Authorization': f'Bearer {client_token}', 'X-Client-Id': client_id, PROTOCOL_HEADER: str(PROTOCOL_VERSION), 'User-Agent': 'NOno-client'})
         self._session.verify = True
 
-    def register(self, client_id: str | None=None) -> str | None:
+    def register(self, client_id: str | None=None, client_token: str | None=None) -> dict | None:
         try:
-            r = self._session.post(f'{self.base_url}/client/register', json={'client_id': client_id or self.client_id}, timeout=self.timeout)
+            r = self._session.post(f'{self.base_url}/client/register', json={'client_id': client_id or self.client_id, 'client_token': client_token or self.token}, timeout=self.timeout)
             if r.ok:
-                assigned = r.json().get('client_id')
+                data = r.json()
+                assigned = data.get('client_id')
                 if assigned:
                     self.client_id = assigned
                     self._session.headers['X-Client-Id'] = assigned
-                    return assigned
+                return data
         except (requests.RequestException, ValueError):
             return None
         return None
