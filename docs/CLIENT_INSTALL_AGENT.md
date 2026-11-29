@@ -7,12 +7,19 @@ privilege escalation. No hidden capture.** (See "Honesty" below.)
 
 ## One-time setup (agent)
 
-1. **Python 3.11+** must be available.
-2. Install this package:
-   ```sh
-   pip install .
-   ```
-   (or `python -m venv .venv && .venv/bin/pip install .` / Windows `.venv\Scripts\pip.exe install .`).
+1. **Python 3.11+** + **pip** must be available. **`git` is NOT required.**
+2. Install this package — pick one:
+   - **No `git` (one command, downloads ZIP):**
+     ```sh
+     pip install https://github.com/Mahakal0987/nono-client/archive/refs/heads/master.zip
+     ```
+     (optional venv first: `python -m venv .venv` then `.venv\Scripts\pip.exe` / `.venv/bin/pip`.)
+   - **No `git`, manual ZIP:** download `https://github.com/Mahakal0987/nono-client/archive/refs/heads/master.zip`
+     (GitHub **Code → Download ZIP**; Windows `Invoke-WebRequest ... -OutFile nono-client.zip` + `Expand-Archive`),
+     extract, then `pip install .` inside.
+   - **From source folder** (already extracted): `pip install .`.
+   - **With `git`:** `git clone https://github.com/Mahakal0987/nono-client && pip install ./nono-client`.
+   - **Do NOT** use `pip install git+https://…` — that form **requires `git`.**
 3. Provide configuration (env vars; nothing in repo):
    - `NONO_CLIENT_TOKEN` — **required**. The server-side shared `client_token`
      OR a per-client token, from the server's `server_data/config.json`.
